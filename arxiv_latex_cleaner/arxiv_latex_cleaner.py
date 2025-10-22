@@ -289,19 +289,6 @@ def _keep_only_referenced_tex(contents, splits):
   unreferenced file.
   """
   old_referenced = set(splits['tex_in_root'] + splits['tex_not_in_root'])
-  while True:
-    referenced = set(splits['tex_in_root'])
-    for fn in old_referenced:
-      for fn2 in old_referenced:
-        if re.search(r'(' + os.path.splitext(fn)[0] + r'[.}])',
-                     '\n'.join(contents[fn2])):
-          referenced.add(fn)
-
-    if referenced == old_referenced:
-      splits['tex_to_copy'] = list(referenced)
-      return
-
-    old_referenced = referenced.copy()
 
 
 def _add_root_tex_files(splits):
