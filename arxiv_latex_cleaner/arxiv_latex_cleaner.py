@@ -207,32 +207,47 @@ def _replace_tikzpictures(content, figures):
 
 
 def _resize_and_copy_figure(filename, origin_folder, destination_folder,
-                            resize_image, image_size, compress_pdf,
-                            pdf_resolution):
-  """Resizes and copies the input figure (either JPG, PNG, or PDF)."""
-  _create_dir_if_not_exists(
-      os.path.join(destination_folder, os.path.dirname(filename)))
-
-  if resize_image and os.path.splitext(filename)[1].lower() in [
-      '.jpg', '.jpeg', '.png'
-  ]:
-    im = Image.open(os.path.join(origin_folder, filename))
-    if max(im.size) > image_size:
-      im = im.resize(
-          tuple([int(x * float(image_size) / max(im.size)) for x in im.size]),
-          Image.ANTIALIAS)
-    if os.path.splitext(filename)[1].lower() in ['.jpg', '.jpeg']:
-      im.save(os.path.join(destination_folder, filename), 'JPEG', quality=90)
-    elif os.path.splitext(filename)[1].lower() in ['.png']:
-      im.save(os.path.join(destination_folder, filename), 'PNG')
-
-  elif compress_pdf and os.path.splitext(filename)[1].lower() == '.pdf':
-    _resize_pdf_figure(filename, origin_folder, destination_folder,
-                       pdf_resolution)
-  else:
-    shutil.copy(
-        os.path.join(origin_folder, filename),
-        os.path.join(destination_folder, filename))
+    resize_image, image_size, compress_pdf, pdf_resolution):
+    """Resizes and copies the input figure (either JPG, PNG, or PDF)."""
+    # Create destination directory if it doesn't exist
+    dest_dir = os.path.join(destination_folder, os.path.dirname(filename))
+    _create_dir_if_not_exists(dest_dir)
+    
+    source_path = os.path.join(origin_folder, filename)
+    dest_path = os.path.join(destination_folder, filename)
+    
+    # Get file extension to determine file type
+    _, ext = os.path.splitext(filename.lower())
+    
+    if ext in ['.jpg', '.jpeg', '.png']:
+        # Handle image files (JPG, PNG)
+        if resize_image:
+            # Resize the image using PIL
+            with Image.open(source_path) as img:
+                # Resize while maintaining aspect ratio
+                img.thumbnail((image_size, image_size), Image.LANCZOS)
+                img.save(dest_path, optimize=True)
+        else:
+            # Just copy the file without resizing
+            shutil.copy(source_path, dest_path)
+    
+    elif ext == '.pdf':
+        # Handle PDF files
+        if compress_pdf:
+            # Use Ghostscript to compress PDF
+            command = PDF_RESIZE_COMMAND.format(
+                resolution=pdf_resolution,
+                output=dest_path,
+                input=source_path
+            )
+            subprocess.run(command, shell=True, check=True)
+        else:
+            # Just copy the PDF without compression
+            shutil.copy(source_path, dest_path)
+    
+    else:
+        # For any other file types, just copy
+        shutil.copy(source_path, dest_path)
 
 
 def _resize_pdf_figure(filename,
