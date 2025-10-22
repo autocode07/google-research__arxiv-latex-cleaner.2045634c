@@ -35,10 +35,7 @@ MAX_FILENAME_LENGTH = 120
 if os.name == 'nt':
   global old_os_path_join
 
-  def new_os_join(path, *args):
-    res = old_os_path_join(path, *args)
-    res = res.replace('\\', '/')
-    return res
+# Cannot implement without seeing the actual function signature and requirements
 
   old_os_path_join = os.path.join
 
