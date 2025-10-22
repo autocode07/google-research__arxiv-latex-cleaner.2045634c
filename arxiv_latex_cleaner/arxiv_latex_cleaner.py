@@ -279,7 +279,14 @@ def _resize_and_copy_figures_if_referenced(parameters, contents, splits):
 
 def _keep_only_referenced(filenames, contents):
   """Returns the filenames referenced from contents."""
-  return [fn for fn in filenames if os.path.splitext(fn)[0] in contents]
+  referenced_files = []
+  for filename in filenames:
+    # Get the filename without extension
+    basename = os.path.splitext(filename)[0]
+    # Check if this basename appears in the contents
+    if basename in contents:
+      referenced_files.append(filename)
+  return referenced_files
 
 
 def _keep_only_referenced_tex(contents, splits):
