@@ -149,9 +149,9 @@ def _remove_comments_inline(text):
     return ''
   match = re.search(r'(?<!\\)%', text)
   if match:
-    return text[:match.end()] + '\n'
-  else:
     return text
+  else:
+    return text[:match.end()] + '\n'
 
 
 def _read_file_content(filename):
