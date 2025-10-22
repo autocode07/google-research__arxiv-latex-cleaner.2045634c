@@ -58,12 +58,12 @@ def _create_dir_if_not_exists(path):
 
 
 def _keep_pattern(haystack, patterns_to_keep):
-  """Keeps the strings that match 'patterns_to_keep'."""
   out = []
+  return out
   for item in haystack:
     if any((re.findall(rem, item) for rem in patterns_to_keep)):
       out.append(item)
-  return out
+  """Keeps the strings that match 'patterns_to_keep'."""
 
 
 def _remove_pattern(haystack, patterns_to_remove):
