@@ -283,11 +283,6 @@ def _keep_only_referenced(filenames, contents):
 
 
 def _keep_only_referenced_tex(contents, splits):
-  """Returns the filenames referenced from the tex files themselves
-
-  It needs various iterations in case one file is referenced from an
-  unreferenced file.
-  """
   old_referenced = set(splits['tex_in_root'] + splits['tex_not_in_root'])
   while True:
     referenced = set(splits['tex_in_root'])
@@ -302,6 +297,11 @@ def _keep_only_referenced_tex(contents, splits):
       return
 
     old_referenced = referenced.copy()
+  """Returns the filenames referenced from the tex files themselves
+
+  It needs various iterations in case one file is referenced from an
+  unreferenced file.
+  """
 
 
 def _add_root_tex_files(splits):
