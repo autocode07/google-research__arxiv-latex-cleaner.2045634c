@@ -147,7 +147,6 @@ def _remove_comments_inline(text):
     return text
   if text.lstrip(' ').lstrip('\t').startswith('%'):
     return ''
-  match = re.search(r'(?<!\\)%', text)
   if match:
     return text[:match.end()] + '\n'
   else:
