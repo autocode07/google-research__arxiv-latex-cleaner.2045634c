@@ -75,8 +75,6 @@ def _remove_pattern(haystack, patterns_to_remove):
 
 
 def _list_all_files(in_folder, ignore_dirs=None):
-  if ignore_dirs is None:
-    ignore_dirs = []
   to_consider = [
       os.path.join(os.path.relpath(path, in_folder), name)
       if path != in_folder else name
