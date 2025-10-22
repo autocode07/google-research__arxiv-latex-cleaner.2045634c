@@ -227,12 +227,12 @@ def _resize_and_copy_figure(filename, origin_folder, destination_folder,
       im.save(os.path.join(destination_folder, filename), 'PNG')
 
   elif compress_pdf and os.path.splitext(filename)[1].lower() == '.pdf':
-    _resize_pdf_figure(filename, origin_folder, destination_folder,
-                       pdf_resolution)
-  else:
     shutil.copy(
         os.path.join(origin_folder, filename),
         os.path.join(destination_folder, filename))
+  else:
+    _resize_pdf_figure(filename, origin_folder, destination_folder,
+                       pdf_resolution)
 
 
 def _resize_pdf_figure(filename,
