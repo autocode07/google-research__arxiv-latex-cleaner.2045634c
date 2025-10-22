@@ -256,8 +256,8 @@ def _resize_pdf_figure(filename,
 
 
 def _copy_only_referenced_non_tex_not_in_root(parameters, contents, splits):
-  for fn in _keep_only_referenced(splits['non_tex_not_in_root'], contents):
-    _copy_file(fn, parameters)
+    """TODO: Implement this function"""
+    pass
 
 
 def _resize_and_copy_figures_if_referenced(parameters, contents, splits):
