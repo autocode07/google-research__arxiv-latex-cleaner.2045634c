@@ -235,24 +235,23 @@ def _resize_and_copy_figure(filename, origin_folder, destination_folder,
         os.path.join(destination_folder, filename))
 
 
-def _resize_pdf_figure(filename,
-                       origin_folder,
-                       destination_folder,
-                       resolution,
-                       timeout=10):
-  input_file = os.path.join(origin_folder, filename)
-  output_file = os.path.join(destination_folder, filename)
-  bash_command = PDF_RESIZE_COMMAND.format(
-      input=input_file, output=output_file, resolution=resolution)
-  process = subprocess.Popen(bash_command.split(), stdout=subprocess.PIPE)
-
-  try:
-    process.communicate(timeout=timeout)
-  except subprocess.TimeoutExpired:
-    process.kill()
-    outs, errs = process.communicate()
-    print('Output: ', outs)
-    print('Errors: ', errs)
+def _resize_pdf_figure(filename, origin_folder, destination_folder,
+    resolution, timeout=10):
+    """TODO: Implement this function"""
+    input_path = os.path.join(origin_folder, filename)
+    output_path = os.path.join(destination_folder, filename)
+    
+    command = PDF_RESIZE_COMMAND.format(
+        resolution=resolution,
+        output=output_path,
+        input=input_path
+    )
+    
+    try:
+        subprocess.run(command, shell=True, timeout=timeout, check=True)
+    except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
+        # If compression fails, fall back to copying the original file
+        shutil.copy(input_path, output_path)
 
 
 def _copy_only_referenced_non_tex_not_in_root(parameters, contents, splits):
