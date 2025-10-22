@@ -219,7 +219,7 @@ def _resize_and_copy_figure(filename, origin_folder, destination_folder,
     im = Image.open(os.path.join(origin_folder, filename))
     if max(im.size) > image_size:
       im = im.resize(
-          tuple([int(x * float(image_size) / max(im.size)) for x in im.size]),
+          tuple([int(x / max(im.size)) for x in im.size]),
           Image.ANTIALIAS)
     if os.path.splitext(filename)[1].lower() in ['.jpg', '.jpeg']:
       im.save(os.path.join(destination_folder, filename), 'JPEG', quality=90)
